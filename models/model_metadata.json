@@ -1,0 +1,40 @@
+{
+  "best_model": "SVM",
+  "thresholds": {
+    "Naive Bayes": 0.4,
+    "Logistic Regression": 0.25,
+    "SVM": 0.45
+  },
+  "genres": [
+    "Action",
+    "Comedy",
+    "Romance",
+    "Horror",
+    "Sci-Fi",
+    "Mystery"
+  ],
+  "trained_at": "2026-12-14 10:46:38",
+  "n_total": 600,
+  "n_train": 480,
+  "n_test": 120,
+  "n_single": 523,
+  "n_multi": 77,
+  "n_features": 2480,
+  "random_state": 42,
+  "test_size": 0.2,
+  "tfidf_params": {
+    "ngram_range": "(1, 2)",
+    "max_features": "5000",
+    "min_df": "2",
+    "max_df": "0.9",
+    "sublinear_tf": "True",
+    "norm": "l2"
+  },
+  "cv_micro_f1": {
+    "Naive Bayes": 0.6903163950143816,
+    "Logistic Regression": 0.7092069279854147,
+    "SVM": 0.7138914443422263
+  },
+  "sklearn_version": "1.10.0",
+  "python_version": "3.14.7"
+}

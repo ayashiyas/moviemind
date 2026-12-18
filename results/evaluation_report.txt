@@ -1,0 +1,143 @@
+==============================================================================
+MOVIEMIND - EVALUATION REPORT
+==============================================================================
+Generated        : 2026-12-14 10:46:38
+Corpus size      : 600 movies (480 train / 120 test, stratified on primary genre, random_state=42)
+Labels           : Action, Comedy, Romance, Horror, Sci-Fi, Mystery
+Single/multi     : 523 single-label, 77 multi-label records
+TF-IDF           : {'ngram_range': '(1, 2)', 'max_features': '5000', 'min_df': '2', 'max_df': '0.9', 'sublinear_tf': 'True', 'norm': 'l2'}  (fitted on training data only; 2480 features kept)
+
+HOW TO READ THE METRICS
+- Subset accuracy = exact match of the whole genre set (strict).
+- Primary-genre accuracy = top-scoring genre equals the primary genre.
+- Micro metrics pool all decisions; macro metrics average the genres equally.
+- Thresholds were tuned with 5-fold cross-validation on the TRAINING set only.
+- Every movie receives at least its top-scoring genre when evaluated.
+
+MODEL COMPARISON (test set)
+------------------------------------------------------------------------------
+              Model  Threshold  Subset Accuracy  Primary-Genre Accuracy  Hamming Loss  Precision (micro)  Recall (micro)  F1 (micro)  Precision (macro)  Recall (macro)  F1 (macro)  CV F1 (micro, train)
+        Naive Bayes     0.4000           0.6250                  0.7250        0.0972             0.7578          0.7132      0.7348             0.7648          0.7132      0.7374                0.6903
+Logistic Regression     0.2500           0.6000                  0.7583        0.0903             0.7383          0.8088      0.7719             0.7403          0.8101      0.7721                0.7092
+                SVM     0.4500           0.6417                  0.7417        0.0833             0.7676          0.8015      0.7842             0.7650          0.8054      0.7831                0.7139
+
+BEST MODEL: SVM  (highest micro-F1 on the test set; tie-break macro-F1)
+
+==============================================================================
+Naive Bayes
+==============================================================================
+Threshold 0.40 | subset accuracy 0.6250 | primary-genre accuracy 0.7250 | hamming loss 0.0972
+
+Classification report (per genre):
+              precision    recall  f1-score   support
+
+      Action      0.684     0.650     0.667        20
+      Comedy      0.818     0.783     0.800        23
+     Romance      0.905     0.792     0.844        24
+      Horror      0.650     0.650     0.650        20
+      Sci-Fi      0.889     0.762     0.821        21
+     Mystery      0.643     0.643     0.643        28
+
+   micro avg      0.758     0.713     0.735       136
+   macro avg      0.765     0.713     0.737       136
+weighted avg      0.764     0.713     0.737       136
+ samples avg      0.767     0.733     0.736       136
+
+Per-genre confusion matrices [[TN, FP], [FN, TP]]:
+  Action   TN=94   FP=6    FN=7    TP=13  
+  Comedy   TN=93   FP=4    FN=5    TP=18  
+  Romance  TN=94   FP=2    FN=5    TP=19  
+  Horror   TN=93   FP=7    FN=7    TP=13  
+  Sci-Fi   TN=97   FP=2    FN=5    TP=16  
+  Mystery  TN=82   FP=10   FN=10   TP=18  
+
+Primary-genre confusion matrix (rows = true, columns = predicted top genre):
+             Action   Comedy  Romance   Horror   Sci-Fi  Mystery
+Action           13        1        0        0        0        6
+Comedy            1       16        1        0        0        2
+Romance           0        0       16        1        1        2
+Horror            2        0        0       13        1        4
+Sci-Fi            2        0        1        2       15        0
+Mystery           0        2        0        4        0       14
+
+==============================================================================
+Logistic Regression
+==============================================================================
+Threshold 0.25 | subset accuracy 0.6000 | primary-genre accuracy 0.7583 | hamming loss 0.0903
+
+Classification report (per genre):
+              precision    recall  f1-score   support
+
+      Action      0.619     0.650     0.634        20
+      Comedy      0.739     0.739     0.739        23
+     Romance      0.759     0.917     0.830        24
+      Horror      0.720     0.900     0.800        20
+      Sci-Fi      0.905     0.905     0.905        21
+     Mystery      0.700     0.750     0.724        28
+
+   micro avg      0.738     0.809     0.772       136
+   macro avg      0.740     0.810     0.772       136
+weighted avg      0.740     0.809     0.771       136
+ samples avg      0.767     0.821     0.772       136
+
+Per-genre confusion matrices [[TN, FP], [FN, TP]]:
+  Action   TN=92   FP=8    FN=7    TP=13  
+  Comedy   TN=91   FP=6    FN=6    TP=17  
+  Romance  TN=89   FP=7    FN=2    TP=22  
+  Horror   TN=93   FP=7    FN=2    TP=18  
+  Sci-Fi   TN=97   FP=2    FN=2    TP=19  
+  Mystery  TN=83   FP=9    FN=7    TP=21  
+
+Primary-genre confusion matrix (rows = true, columns = predicted top genre):
+             Action   Comedy  Romance   Horror   Sci-Fi  Mystery
+Action           12        1        0        1        0        6
+Comedy            1       14        2        1        0        2
+Romance           0        0       18        0        1        1
+Horror            2        0        0       16        0        2
+Sci-Fi            1        0        1        1       16        1
+Mystery           1        1        1        2        0       15
+
+==============================================================================
+SVM
+==============================================================================
+Threshold 0.45 | subset accuracy 0.6417 | primary-genre accuracy 0.7417 | hamming loss 0.0833
+
+Classification report (per genre):
+              precision    recall  f1-score   support
+
+      Action      0.650     0.650     0.650        20
+      Comedy      0.720     0.783     0.750        23
+     Romance      0.846     0.917     0.880        24
+      Horror      0.750     0.900     0.818        20
+      Sci-Fi      0.864     0.905     0.884        21
+     Mystery      0.760     0.679     0.717        28
+
+   micro avg      0.768     0.801     0.784       136
+   macro avg      0.765     0.805     0.783       136
+weighted avg      0.767     0.801     0.782       136
+ samples avg      0.792     0.817     0.786       136
+
+Per-genre confusion matrices [[TN, FP], [FN, TP]]:
+  Action   TN=93   FP=7    FN=7    TP=13  
+  Comedy   TN=90   FP=7    FN=5    TP=18  
+  Romance  TN=92   FP=4    FN=2    TP=22  
+  Horror   TN=94   FP=6    FN=2    TP=18  
+  Sci-Fi   TN=96   FP=3    FN=2    TP=19  
+  Mystery  TN=86   FP=6    FN=9    TP=19  
+
+Primary-genre confusion matrix (rows = true, columns = predicted top genre):
+             Action   Comedy  Romance   Horror   Sci-Fi  Mystery
+Action           12        1        0        1        1        5
+Comedy            1       15        2        1        0        1
+Romance           0        3       15        0        1        1
+Horror            2        0        0       17        0        1
+Sci-Fi            1        0        1        1       16        1
+Mystery           0        2        1        2        1       14
+
+CAVEATS
+- The corpus is synthetic (written by one AI model) and labelled by one annotator;
+  scores will not transfer directly to real movie synopses.
+- The test set has only 120 movies, so small differences between
+  models are not statistically reliable.
+- Multi-label records are a small minority, so per-genre scores for rarely
+  co-occurring genres are unreliable.

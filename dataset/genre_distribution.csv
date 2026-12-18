@@ -1,0 +1,77 @@
+category,name,count,percentage
+primary_genre,Action,100,16.67
+primary_genre,Comedy,100,16.67
+primary_genre,Romance,100,16.67
+primary_genre,Horror,100,16.67
+primary_genre,Sci-Fi,100,16.67
+primary_genre,Mystery,100,16.67
+secondary_genre_occurrences,Action,5,0.83
+secondary_genre_occurrences,Comedy,9,1.50
+secondary_genre_occurrences,Romance,23,3.83
+secondary_genre_occurrences,Horror,3,0.50
+secondary_genre_occurrences,Sci-Fi,10,1.67
+secondary_genre_occurrences,Mystery,27,4.50
+any_label_occurrences,Action,105,17.50
+any_label_occurrences,Comedy,109,18.17
+any_label_occurrences,Romance,123,20.50
+any_label_occurrences,Horror,103,17.17
+any_label_occurrences,Sci-Fi,110,18.33
+any_label_occurrences,Mystery,127,21.17
+label_cardinality,single-label,523,87.17
+label_cardinality,multi-label,77,12.83
+label_count,1 label(s),523,87.17
+label_count,2 label(s),77,12.83
+multi_label_by_primary,Action,14,14.00
+multi_label_by_primary,Comedy,20,20.00
+multi_label_by_primary,Romance,5,5.00
+multi_label_by_primary,Horror,18,18.00
+multi_label_by_primary,Sci-Fi,17,17.00
+multi_label_by_primary,Mystery,3,3.00
+story_type,Action: Crime,12,2.00
+story_type,Action: Espionage,12,2.00
+story_type,Action: Heist,12,2.00
+story_type,Action: Military,13,2.17
+story_type,Action: Political,15,2.50
+story_type,Action: Rescue,12,2.00
+story_type,Action: Revenge,12,2.00
+story_type,Action: Survival,12,2.00
+story_type,Comedy: Family,13,2.17
+story_type,Comedy: Friendship,12,2.00
+story_type,Comedy: Misunderstanding,12,2.00
+story_type,Comedy: Romantic comedy,14,2.33
+story_type,Comedy: Satire,12,2.00
+story_type,Comedy: Situational,13,2.17
+story_type,Comedy: Travel,12,2.00
+story_type,Comedy: Workplace,12,2.00
+story_type,Horror: Creatures,12,2.00
+story_type,Horror: Cursed objects,12,2.00
+story_type,Horror: Disappearances,12,2.00
+story_type,Horror: Haunted house,14,2.33
+story_type,Horror: Isolated locations,12,2.00
+story_type,Horror: Psychological,13,2.17
+story_type,Horror: Supernatural,13,2.17
+story_type,Horror: Survival horror,12,2.00
+story_type,Mystery: Detective,14,2.33
+story_type,Mystery: Hidden identities,12,2.00
+story_type,Mystery: Historical,13,2.17
+story_type,Mystery: Missing persons,12,2.00
+story_type,Mystery: Murder,14,2.33
+story_type,Mystery: Secret organisations,11,1.83
+story_type,Mystery: Unexpected discoveries,13,2.17
+story_type,Mystery: Unsolved crimes,11,1.83
+story_type,Romance: Cross-cultural,12,2.00
+story_type,Romance: Family opposition,12,2.00
+story_type,Romance: Historical,13,2.17
+story_type,Romance: Long-distance,13,2.17
+story_type,Romance: Romantic drama,14,2.33
+story_type,Romance: Second chances,12,2.00
+story_type,Romance: Unexpected,13,2.17
+story_type,Romance: Unrequited,11,1.83
+story_type,Sci-Fi: Alien civilisations,11,1.83
+story_type,Sci-Fi: Artificial intelligence,12,2.00
+story_type,Sci-Fi: Futuristic societies,12,2.00
+story_type,Sci-Fi: Parallel universes,13,2.17
+story_type,Sci-Fi: Scientific experiments,11,1.83
+story_type,Sci-Fi: Space exploration,15,2.50
+story_type,Sci-Fi: Technological disasters,13,2.17
+story_type,Sci-Fi: Time travel,13,2.17

@@ -1,0 +1,13 @@
+              precision    recall  f1-score   support
+
+      Action      0.650     0.650     0.650        20
+      Comedy      0.720     0.783     0.750        23
+     Romance      0.846     0.917     0.880        24
+      Horror      0.750     0.900     0.818        20
+      Sci-Fi      0.864     0.905     0.884        21
+     Mystery      0.760     0.679     0.717        28
+
+   micro avg      0.768     0.801     0.784       136
+   macro avg      0.765     0.805     0.783       136
+weighted avg      0.767     0.801     0.782       136
+ samples avg      0.792     0.817     0.786       136
