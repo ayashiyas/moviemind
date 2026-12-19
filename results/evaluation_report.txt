@@ -1,7 +1,7 @@
 ==============================================================================
 MOVIEMIND - EVALUATION REPORT
 ==============================================================================
-Generated        : 2026-12-14 10:46:38
+Generated        : 2026-12-13 07:54:42
 Corpus size      : 600 movies (480 train / 120 test, stratified on primary genre, random_state=42)
 Labels           : Action, Comedy, Romance, Horror, Sci-Fi, Mystery
 Single/multi     : 523 single-label, 77 multi-label records

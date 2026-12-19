@@ -85,3 +85,46 @@ MIN_KNOWN_TERMS = 3            # fewer known terms -> "low confidence" warning
 
 TOP_K_RECOMMENDATIONS = 5
 TOP_N_TERMS = 5                # influential terms shown per predicted genre
+
+# --------------------------------------------------------------------------
+# TMDB (The Movie Database) integration
+# --------------------------------------------------------------------------
+# Credentials are NEVER stored here. They are read from the environment
+# variables TMDB_API_KEY (v3 key) or TMDB_READ_ACCESS_TOKEN (v4 bearer token),
+# optionally loaded from a local .env file (see .env.example).
+ASSETS_DIR = ROOT_DIR / "assets"
+TMDB_LOGO_CANDIDATES = ["tmdb_logo.svg", "tmdb_logo.png"]   # official logo, added by you
+
+TMDB_API_BASE = "https://api.themoviedb.org/3"
+TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w342"         # poster size
+TMDB_TIMEOUT = (5, 10)           # (connect, read) seconds
+TMDB_LANGUAGE = "en-US"
+TMDB_MAX_PAGE = 500              # TMDB does not serve pages beyond 500
+TMDB_MAX_QUERY_CHARS = 100
+TMDB_CACHE_SECONDS = 3600        # in-memory cache only; nothing from TMDB is saved to disk
+
+# Optional switch (default OFF): allow running MovieMind's classifier on TMDB
+# descriptions. See README "TMDB terms" before enabling.
+ANALYZE_TMDB_TEXT_ENV = "MOVIEMIND_ANALYZE_TMDB_TEXT"
+
+# TMDB genre ids (the movie genre list is stable) -> names
+TMDB_GENRE_NAMES = {
+    28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy", 80: "Crime",
+    99: "Documentary", 18: "Drama", 10751: "Family", 14: "Fantasy", 36: "History",
+    27: "Horror", 10402: "Music", 9648: "Mystery", 10749: "Romance",
+    878: "Science Fiction", 10770: "TV Movie", 53: "Thriller", 10752: "War", 37: "Western",
+}
+# The six genres MovieMind knows <-> their TMDB ids
+TMDB_TO_MOVIEMIND = {28: "Action", 35: "Comedy", 10749: "Romance",
+                     27: "Horror", 878: "Sci-Fi", 9648: "Mystery"}
+MOVIEMIND_TO_TMDB = {name: gid for gid, name in TMDB_TO_MOVIEMIND.items()}
+
+TMDB_SORT_OPTIONS = {
+    "Most popular": "popularity.desc",
+    "Highest rated": "vote_average.desc",
+    "Newest first": "primary_release_date.desc",
+}
+
+# Wording required by TMDB's API terms of use
+TMDB_ATTRIBUTION = ("This product uses TMDB and the TMDB APIs but is not endorsed, "
+                    "certified, or otherwise approved by TMDB.")

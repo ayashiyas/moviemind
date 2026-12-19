@@ -6,7 +6,9 @@
 MovieMind reads a movie description, predicts its genres (several at once if needed), explains
 **why**, and recommends similar movies from the project corpus. It uses classic NLP and machine
 learning only (NLTK, TF-IDF, Naive Bayes, Logistic Regression, SVM, cosine similarity) and runs
-locally with a Streamlit web interface. No API keys, no internet needed after the first setup.
+locally with a Streamlit web interface. The core NLP features need no API key and no internet after the
+first setup. **Optional:** connect a free TMDB account to search real movies, see posters, ratings and
+release dates, and discover movies by genre (see [section 19](#19-tmdb-integration-real-movie-data)).
 
 ---
 
@@ -29,6 +31,7 @@ locally with a Streamlit web interface. No API keys, no internet needed after th
 16. [How to launch the application](#16-how-to-launch-the-application)
 17. [Limitations](#17-limitations)
 18. [Future improvements](#18-future-improvements)
+19. [TMDB integration (real movie data)](#19-tmdb-integration-real-movie-data)
 
 A plain-language walkthrough for your project review is in **[PROJECT_EXPLANATION.md](PROJECT_EXPLANATION.md)**.
 
@@ -67,6 +70,7 @@ training set only, trains and evaluates the three models, and saves models, tabl
 | Visualisation | Matplotlib, Seaborn |
 | Saving models | Joblib |
 | Web interface | Streamlit |
+| Real movie data (optional) | TMDB API via Requests, credentials via python-dotenv |
 
 ## 6. Dataset description
 The corpus in `dataset/` was supplied by you and is **used unchanged**. The columns were inspected, not assumed:
@@ -174,6 +178,8 @@ The user's text goes through the same preprocessing and the same TF-IDF vectoriz
 MovieMind/
 ├── app.py                  # Streamlit application (4 pages)
 ├── train.py                # trains, evaluates and saves everything
+├── check_tmdb.py           # tests your TMDB credentials (never prints them)
+├── .env.example            # template for your TMDB credentials (copy to .env)
 ├── requirements.txt
 ├── README.md
 ├── PROJECT_EXPLANATION.md  # simple explanation for your review
@@ -191,6 +197,7 @@ MovieMind/
 │   ├── corpus.py           # loading, split, summary
 │   ├── training.py         # model building, threshold tuning, full pipeline
 │   ├── prediction.py       # input validation + genre prediction
+│   ├── tmdb.py             # TMDB client: search, popular, discover, error handling
 │   ├── explanation.py      # Logistic Regression term contributions
 │   ├── recommendation.py   # TF-IDF + cosine similarity recommender
 │   ├── evaluation.py       # metrics, confusion matrices, report writer
@@ -198,6 +205,8 @@ MovieMind/
 ├── models/                 # tfidf_vectorizer.pkl, naive_bayes.pkl, logistic_regression.pkl,
 │                           # svm.pkl, label_binarizer.pkl, model_metadata.json
 ├── notebooks/              # 01_corpus_analysis … 04_model_evaluation (already executed)
+├── assets/                 # put the official TMDB logo here (see assets/README.txt)
+├── tests/                  # 47 automated tests (TMDB client + the Streamlit app)
 └── results/
     ├── plots/              # all PNG charts
     ├── model_comparison.csv
@@ -240,6 +249,8 @@ streamlit run app.py
 Pages: **Movie Analyzer**, **Model Performance**, **Corpus Explorer**, **About MovieMind**.
 Stop the server with `Ctrl + C`.
 
+The app also has a **Discover Movies** page. It works after you add TMDB credentials (section 19).
+
 Quick command-line check without the web app:
 ```powershell
 python -c "from src.prediction import MovieMindPredictor as P; r = P().predict('A detective hunts an alien creature aboard a space station.'); print(r['predicted'], r['scores'])"
@@ -261,3 +272,73 @@ python -c "from src.prediction import MovieMindPredictor as P; r = P().predict('
 - Add metadata (year, cast, rating) to the recommender; evaluate recommendations with user feedback.
 - Tune hyper-parameters with nested cross-validation; add confidence calibration plots.
 - Add more genres and a feedback button to collect corrected labels.
+
+## 19. TMDB integration (real movie data)
+
+### What was added
+| Feature | Where |
+|---|---|
+| Real movie **search** by title | Discover Movies → Search |
+| **Popular** movies | Discover Movies → Popular |
+| **Discovery** by MovieMind's six genres (any/all), release year, minimum rating and sort order | Discover Movies → Discover |
+| Real **posters, titles, descriptions, release dates, genres and ratings** (with placeholders when something is missing) | every TMDB movie card |
+| **Real movies in the genres MovieMind predicted** | bottom of the Movie Analyzer results |
+| TMDB attribution | sidebar, Discover page, About page |
+
+Everything that existed before (TF-IDF classification, explanations, the corpus-based cosine-similarity recommendations, evaluation) is unchanged. Without TMDB credentials the whole app still works, and the Discover page shows setup help.
+
+### Setup (Windows CMD)
+1. Create a free account at themoviedb.org, then open **Settings → API** and request an API key (free, for non-commercial use). You will see an **API Key** (32 characters) and an **API Read Access Token** (a long text starting with `eyJ`). **Either one works.**
+2. In the `MovieMind` folder:
+```bat
+copy .env.example .env
+notepad .env
+```
+3. Paste the key after `TMDB_API_KEY=` **or** the token after `TMDB_READ_ACCESS_TOKEN=`. No quotes, no spaces. Save and close.
+4. Test the credentials (this never prints them):
+```bat
+python check_tmdb.py
+```
+5. Start the app:
+```bat
+streamlit run app.py
+```
+
+Alternative without a file (valid for the current CMD window only): `set TMDB_API_KEY=your_key_here`.
+The credentials are read **only from environment variables** (or the local `.env`); they are never written in the code.
+On Streamlit Community Cloud, add them under **App settings → Secrets** (top-level entries are exposed to the app as environment variables).
+
+### Security
+- `.env` is listed in `.gitignore`, so `git add .` will not upload it. Check with `git status` before every commit: `.env` must never appear.
+- Do not post screenshots that show your key or token. If one is ever exposed, generate a new one in TMDB (Settings → API) and delete the old one.
+- Error messages never include the request URL, because the v3 key travels in the URL.
+
+### Error handling
+Missing poster → placeholder. Empty description → "No description available." Missing date or rating → "Release date unknown" / "No rating yet". No credentials, wrong credentials, no internet, time-out, rate limit (HTTP 429), TMDB server errors and unreadable responses each give a short message and the rest of the app keeps working. Short outages are retried automatically.
+
+### TMDB terms (please read)
+TMDB's API terms of use (themoviedb.org/api-terms-of-use, last updated 20 October 2023 as far as I could read them) say, in summary:
+- **Non-commercial use only** without a written agreement with TMDB.
+- **Attribution is required**: the notice below, with the official TMDB logo, in an About/Credits-type place.
+- **Restrictions on machine learning / AI**: you must not use TMDB content "in connection with, including for training" an ML or AI based application, and must not train or validate models with TMDB content.
+- Cached TMDB data must not be kept longer than six months.
+
+How MovieMind is built around this:
+- **No TMDB data is used to train, tune or evaluate any model.** Training uses only your own 600-movie corpus. A test (`NoTmdbInMlPipelineTests`) checks that the ML modules never import TMDB code.
+- **MovieMind's classifier is not run on TMDB descriptions by default.** TMDB content is only displayed.
+- The only link from the NLP part to TMDB goes the other way: the genres MovieMind predicts for *your own text* are used as a **search filter** to list real movies.
+- Nothing from TMDB is saved to disk; results are cached in memory for one hour only.
+- An **opt-in switch** exists for running the classifier on TMDB descriptions (adds an *Analyze with MovieMind* button and a genre comparison with TMDB's own genres). It is **off by default** because it may fall under the ML clause above. Turn it on only after you are comfortable with that (ideally after asking TMDB support): add `MOVIEMIND_ANALYZE_TMDB_TEXT=1` to `.env`.
+
+The clause is broad and I could not confirm how TMDB interprets it for a project like this, so read the terms yourself and, if in doubt, ask TMDB via their support forum before publishing the app.
+
+### Attribution
+> This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
+
+TMDB also requires its **official logo**. Download an approved logo from themoviedb.org/about/logos-attribution and save it as `assets/tmdb_logo.svg` (or `.png`). MovieMind then shows it automatically next to the notice. The logo is not bundled here because it must come unmodified from TMDB.
+
+### Running the automated tests
+```bat
+python -m unittest discover -s tests -v
+```
+The 47 tests use fake credentials and fake TMDB responses (no internet needed). They cover credential loading, request building, every error type, missing poster/description/date/rating, the Streamlit pages, and that credentials never leak into messages or source files. They do **not** prove that your real TMDB account works; use `python check_tmdb.py` for that.

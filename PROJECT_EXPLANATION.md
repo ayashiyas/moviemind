@@ -57,3 +57,10 @@
 3. Scroll to the 5 similar movies and their similarity scores.
 4. Type "hello" to show input validation.
 5. Open **Model Performance** (table, charts, best model), **Corpus Explorer** (filters, search) and **About**.
+
+## Added later: TMDB (real movie data)
+- The **Discover Movies** page uses the TMDB API to search real movies, list popular ones and filter by genre, with posters, ratings and release dates.
+- The NLP core is unchanged. It still learns **only** from your 600-movie corpus. TMDB data is never used for training or evaluation, because TMDB's terms restrict using its content with machine learning.
+- After you analyse your own text, MovieMind uses its **predicted genres as a filter** to show real movies in those genres. These are ranked by TMDB popularity, not by text similarity.
+- Credentials are read from environment variables / a local `.env` file that is never uploaded to GitHub.
+- If asked "why not run your classifier on TMDB descriptions?": "TMDB's API terms restrict using TMDB content in connection with ML applications, so I made it an opt-in switch that is off by default."

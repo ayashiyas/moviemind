@@ -14,7 +14,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Streamlit local secrets
+# Secrets - NEVER commit these (TMDB credentials live in .env)
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
 # NOTE: models/ and results/ are kept in the repository on purpose so the app
